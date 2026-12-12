@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Qué le regalo? Guía para acertar en Navidad</title>
+<meta name="claude:search" content="Asistente guiado para elegir un regalo de Navidad: el usuario responde preguntas con opciones para pulsar sobre la persona, sus gustos y el presupuesto, y recibe de 3 a 5 ideas de tipo de regalo con su porqué y la fecha límite para comprar online. Incluye una lista de regalos con estados y un semáforo de presupuesto total. Estilo navideño sobrio en verde abeto, burdeos y dorado.">
+<meta name="description" content="Responde unas preguntas rápidas y llévate de 3 a 5 ideas de regalo pensadas para esa persona, con la fecha límite para comprar a tiempo. Gratis, sin registro y sin que tus datos salgan de tu dispositivo.">
+<meta name="theme-color" content="#173F2E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="¿Qué le regalo? Guía para acertar en Navidad">
+<meta property="og:description" content="Responde unas preguntas rápidas y llévate de 3 a 5 ideas de regalo pensadas para esa persona, con la fecha límite para comprar a tiempo. Gratis, sin registro y sin que tus datos salgan de tu dispositivo.">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--fir:#173F2E;--fir2:#215440;--wine:#8E1B2C;--gold:#C79B3B;--gold2:#F3E6C6;--bg:#F6F3ED;--card:#FFFFFF;--ink:#1D2420;--mute:#56625B;--line:#DDD6C8;--ok:#2E7D4F;--warn:#C9780E;--bad:#B3261E;--soft:#EAF2ED;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{line-height:1.12;margin:0 0 .4em}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--fir);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;color:#fff;text-align:left}
+.brand b{display:block;font-size:17px}
+.brand small{display:block;font-size:13px;opacity:.8}
+.listbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;white-space:nowrap}
+.listbtn span{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--fir);font-size:13px;text-align:center}
+</style>
+<header class="top">
+  <div class="wrap">
+    <button class="brand" type="button" data-act="home" aria-label="Ir al inicio">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3.6 8.2 8.9.8-6.7 5.9 2 8.7L16 21.1 8.2 25.6l2-8.7L3.5 11l8.9-.8z" fill="#C79B3B"/></svg>
+      <span><b>¿Qué le regalo?</b><small>Guía para acertar en Navidad</small></span>
+    </button>
+    <button class="listbtn" type="button" data-act="list">Mi lista<span id="count">0</span></button>
+  </div>
+</header>
+
+<style>
+main{padding-bottom:28px}
+.hero{background:var(--fir);color:#fff;padding:26px 0 34px}
+.hero .wrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.hero .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}}
+.hero h1{font-size:clamp(34px,8vw,50px);letter-spacing:-.5px;margin-bottom:6px}
+.hero .lead{font-size:18px;opacity:.95;margin:0 0 18px;max-width:34ch}
+.hero .priv{font-size:14px;opacity:.85;margin:14px 0 0;display:flex;gap:8px;align-items:center}
+.hero svg.gift{width:100%;max-width:300px;height:auto;justify-self:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;border:2px solid transparent;padding:14px 22px;min-height:52px;font-weight:700;font-size:17px;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1B2A20}
+.btn.fir{background:var(--fir);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghostw{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.btn.wine{background:transparent;border-color:#E6C3C8;color:var(--wine)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px}
+.btnrow .btn{flex:1 1 200px}
+.how{padding:22px 0 6px}
+.how ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.how ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how li b{display:block;color:var(--fir);font-size:17px;margin-bottom:2px}
+.how li span{color:var(--mute);font-size:15px}
+</style>
+<main id="app"></main>
+
+<style>
+.step{padding:18px 0}
+.prog{height:8px;background:#E4DED2;border-radius:99px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
+.count{font-size:14px;color:var(--mute);margin:8px 0 14px;font-weight:600}
+.step h2{font-size:clamp(26px,6vw,34px);color:var(--fir)}
+.step h3{font-size:18px;color:var(--fir);margin:20px 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+.opts{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opts.chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:560px){.opts.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:58px;transition:border-color .15s,background .15s}
+.opt .tx{flex:1}
+.opt b{display:block;font-size:17px;line-height:1.25}
+.opt small{display:block;color:var(--mute);font-size:14px;line-height:1.3;margin-top:2px}
+.opt .ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.opt.on{border-color:var(--fir);background:var(--soft)}
+.opt.on .ck{background:var(--fir);border-color:var(--fir)}
+.opt.on .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chips .opt{min-height:54px;padding:10px 12px}
+.chips .opt b{font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;margin-top:4px}
+.tag.warn{background:#FBEBD3;color:#8A4F00}.tag.bad{background:#F8DCDA;color:var(--bad)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--gold2);border-radius:14px;padding:12px 14px;margin:18px 0 0;font-size:15px}
+.tip svg{flex:none;margin-top:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav .btn{flex:1 1 0}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+</style>
+
+<style>
+.dl{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px;margin:14px 0 0;border:2px solid}
+.dl .dot{flex:none;width:14px;height:14px;border-radius:50%;margin-top:5px}
+.dl b{display:block}
+.dl.ok{border-color:#BFDCC9;background:#EEF7F1}.dl.ok .dot{background:var(--ok)}
+.dl.warn{border-color:#F0D3A8;background:#FDF4E6}.dl.warn .dot{background:var(--warn)}
+.dl.bad{border-color:#EDBDB9;background:#FCEDEC}.dl.bad .dot{background:var(--bad)}
+.dl small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.sumchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.sumchips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:14px}
+.idea{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px 56px;margin:12px 0 0}
+.idea .ck{position:absolute;left:16px;top:18px;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center}
+.idea.on{border-color:var(--fir);background:var(--soft)}
+.idea.on .ck{background:var(--fir);border-color:var(--fir)}
+.idea.on .ck::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.idea h3{font-size:19px;color:var(--ink);margin:0 0 6px}
+.idea p{margin:0 0 6px;font-size:15px}
+.idea .how2{color:var(--mute);font-size:14px;margin:0}
+.best{display:inline-block;background:var(--wine);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.typ{display:inline-block;background:#EFEBE2;color:#4A4F45;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;margin:0 0 8px 6px}
+.savebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0 0}
+.savebox label{display:block;font-weight:700;margin-bottom:6px}
+.savebox input{width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;min-height:50px;background:#fff;color:var(--ink)}
+.savebox input:focus{border-color:var(--fir);outline:none}
+</style>
+
+<style>
+.list h2{font-size:clamp(26px,6vw,34px);color:var(--fir);margin-top:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0 0}
+.panel h3{font-size:18px;color:var(--fir)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 0}
+.kpis div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}
+.kpis b{display:block;font-size:24px;line-height:1.1;color:var(--fir)}
+.kpis span{font-size:12px;color:var(--mute)}
+.sem{display:flex;gap:12px;align-items:center;margin:12px 0 0}
+.sem .dot{flex:none;width:22px;height:22px;border-radius:50%}
+.sem.ok .dot{background:var(--ok)}.sem.warn .dot{background:var(--warn)}.sem.bad .dot{background:var(--bad)}
+.sem b{display:block;font-size:17px}
+.bar{position:relative;height:12px;background:#E9E4DA;border-radius:99px;margin:10px 0 4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;border-radius:99px}
+.bar i.min{opacity:1}.bar i.max{opacity:.4}
+.ok .bar i{background:var(--ok)}.warn .bar i{background:var(--warn)}.bad .bar i{background:var(--bad)}
+.custom{display:flex;gap:8px;margin-top:10px}
+.custom input{flex:1;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;min-height:48px}
+.custom .btn{min-height:48px;padding:10px 16px;font-size:16px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0 0}
+.person header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.person h3{font-size:20px;color:var(--ink);margin:0}
+.person .meta{color:var(--mute);font-size:14px;margin:2px 0 0}
+.person .dl{margin-top:10px;padding:10px 12px}
+.it{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.it:first-of-type{border-top:0}
+.it p{flex:1;margin:0;font-size:15px}
+.st{flex:none;border-radius:99px;border:2px solid;padding:6px 12px;min-height:40px;min-width:108px;font-size:14px;font-weight:700}
+.st.s0{border-color:#D9B9BE;color:var(--wine);background:#fff}
+.st.s1{border-color:var(--ok);background:var(--ok);color:#fff}
+.st.s2{border-color:var(--gold);background:var(--gold);color:#1B2A20}
+.x{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--mute);font-size:20px;line-height:1}
+.mini{background:none;border:0;color:var(--wine);font-size:14px;font-weight:600;padding:8px 0;min-height:40px}
+.empty{text-align:center;color:var(--mute);padding:24px 8px}
+</style>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;text-align:center}
+.foot a{color:var(--fir);font-weight:600}
+.foot p{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:all .25s;z-index:60;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#modal{position:fixed;inset:0;background:rgba(20,28,24,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:70}
+#modal.show{display:flex}
+#modal .box{background:#fff;border-radius:18px;padding:20px;max-width:440px;width:100%}
+#modal p{margin:0 0 16px;font-size:17px}
+#modal textarea{width:100%;height:220px;font-size:14px;border:2px solid var(--line);border-radius:12px;padding:10px;margin:0 0 14px}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <p>Creado por <a href="https://www.linkedin.com/in/sergio-gaete-aguilera-72cl" target="_blank" rel="noopener">Sergio Gaete Aguilera</a> · Compras, Supply Chain, Lean e IA aplicada</p>
+    <p>Tus datos no salen de tu dispositivo. Sin registro, sin publicidad y sin enlaces de compra.</p>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+<div id="sr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+
+<script>
+{
+/* =====================================================================
+   CATÁLOGO DE IDEAS
+   Cada idea es un TIPO de regalo (nunca una marca o producto concreto).
+   Campos:
+     n   : nombre de la idea
+     g   : intereses que cubre (ver GUSTOS). [] = idea general, vale para cualquiera
+     t   : tipo: 'objeto' | 'experiencia' | 'mano' (hecho por ti) | 'util'
+     v   : lo que valora la persona: 'tiempo','aprender','descansar','original','practico'
+     d   : día a día con el que encaja: 'casero','activo','ocupado','viajero'
+     e   : [edad mín, edad máx] en índices de EDADES (0 = 0 a 3 años ... 6 = más de 60)
+     p   : [tramo mín, tramo máx] en índices de PRES (0 = menos de 20 € ... 3 = más de 100 €)
+     poco: 1 si no ocupa sitio (experiencia o consumible). Sube si "ya tiene de todo"
+     inm : 1 si se puede regalar en el momento (vale, plan, algo hecho por ti). Sube si vas tarde
+     rx  : relaciones para las que NO se propone (p. ej. algo íntimo para un compañero)
+     seg : 1 si es un acierto seguro cuando no se conocen bien sus gustos
+     c   : consejo de comprador para acertar con esa idea (una línea)
+   Para ampliar el catálogo, copia una línea, cambia los campos y guarda.
+   ===================================================================== */
+const I=['companero','invisible'];
+const CAT=[
+{n:'Juguete sensorial de texturas, luces y sonidos',g:['juegos'],t:'objeto',v:['aprender'],e:[0,0],p:[0,1],c:'Comprueba la edad mínima de la etiqueta y que no tenga piezas pequeñas.'},
+{n:'Libros de cartón o de tela para sus primeras lecturas',g:['lectura'],t:'objeto',v:['aprender','tiempo'],e:[0,1],p:[0,0],c:'Busca páginas gruesas y dibujos grandes: aguantan mordiscos y tirones.'},
+{n:'Clases de música en familia para los más pequeños',g:['musica'],t:'experiencia',v:['tiempo','aprender'],e:[0,1],p:[1,2],poco:1,inm:1,c:'Busca grupos pequeños y un horario que respete sus siestas.'},
+{n:'Juguete de imitación: cocinita, herramientas o maletín de médico',g:['juegos','cocina'],t:'objeto',v:['aprender'],d:['casero'],e:[0,1],p:[1,2],c:'Mejor materiales resistentes y sin piezas pequeñas.'},
+{n:'Ropa o pijama de la talla siguiente',g:['moda'],t:'util',v:['practico'],e:[0,2],p:[0,1],c:'Compra una talla más: a estas edades crecen muy rápido.'},
+{n:'Cuento personalizado con su nombre como protagonista',g:['lectura'],t:'objeto',v:['original'],e:[0,2],p:[1,1],c:'Pídelo con tiempo: la personalización alarga el plazo de entrega.'},
+{n:'Juego de mesa cooperativo para jugar en familia',g:['juegos'],t:'objeto',v:['tiempo'],d:['casero'],e:[1,3],p:[1,2],c:'Mira la edad recomendada y cuánto dura una partida.'},
+{n:'Kit de ciencia o experimentos para hacer en casa',g:['naturaleza','arte','tecno'],t:'objeto',v:['aprender'],d:['casero'],e:[1,2],p:[0,1],c:'Elige uno con instrucciones claras y todos los materiales incluidos.'},
+{n:'Juego de construcción por piezas',g:['juegos','arte'],t:'objeto',v:['aprender','descansar'],d:['casero'],e:[1,3],p:[1,3],c:'Ajusta la dificultad a su edad: ni demasiado fácil ni frustrante.'},
+{n:'Disfraces para inventar historias',g:['juegos','cine'],t:'objeto',v:['original'],e:[1,1],p:[0,1],c:'Mejor una talla holgada: así le servirá más tiempo.'},
+{n:'Libros de actividades, pegatinas o para colorear',g:['arte','lectura'],t:'objeto',v:['aprender','descansar'],d:['casero','viajero'],e:[1,2],p:[0,0],c:'Elige uno de un tema que le apasione.'},
+{n:'Entradas para un espectáculo infantil, circo o teatro',g:['cine','musica'],t:'experiencia',v:['tiempo','original'],d:['activo'],e:[1,2],p:[1,2],poco:1,inm:1,c:'Elige una sesión de tarde y en fin de semana, sin prisas.'},
+{n:'Bicicleta, patinete o patines',g:['deporte'],t:'objeto',v:['practico'],d:['activo'],e:[1,3],p:[2,3],c:'Acompáñalo del casco y las protecciones: la seguridad primero.'},
+{n:'Reloj o despertador para aprender la hora',g:['tecno'],t:'util',v:['aprender','practico'],e:[1,2],p:[0,1],c:'Mejor con esfera clara y números grandes.'},
+{n:'Kit de robótica o programación para principiantes',g:['tecno','juegos'],t:'objeto',v:['aprender'],d:['casero'],e:[2,3],p:[2,3],c:'Comprueba si necesita tableta u ordenador para funcionar.'},
+{n:'Colección de cómics o libros juveniles de una saga',g:['lectura','cine'],t:'objeto',v:['aprender','descansar'],e:[2,3],p:[0,1],c:'Empieza por el primer volumen: si engancha, ya tienes el próximo regalo.'},
+{n:'Accesorios para decorar su habitación (luces, soportes, láminas)',g:['casa','tecno','arte'],t:'objeto',v:['original'],d:['casero'],e:[2,4],p:[0,1],c:'Fíjate en el estilo de su cuarto antes de elegir.'},
+{n:'Parque multiaventura, escalada o tirolinas',g:['deporte','naturaleza'],t:'experiencia',v:['tiempo','aprender'],d:['activo'],e:[2,5],p:[1,3],poco:1,inm:1,c:'Revisa la edad y la altura mínimas antes de reservar.'},
+{n:'Instrumento musical de iniciación',g:['musica'],t:'objeto',v:['aprender'],d:['casero'],e:[1,6],p:[2,3],c:'Acompáñalo de unas clases o tutoriales para que no acabe en un cajón.'},
+{n:'Telescopio o microscopio de iniciación',g:['naturaleza','tecno'],t:'objeto',v:['aprender'],e:[2,6],p:[2,3],c:'Mejor sencillo y fácil de montar que lleno de funciones que no usará.'},
+{n:'Auriculares inalámbricos',g:['tecno','musica','deporte'],t:'util',v:['practico','descansar'],d:['viajero','activo','ocupado'],e:[3,5],p:[1,3],c:'Fíjate en la autonomía de la batería y en que sean cómodos muchas horas.'},
+{n:'Entradas para un concierto o festival',g:['musica'],t:'experiencia',v:['tiempo','original'],d:['activo'],e:[3,5],p:[2,3],poco:1,inm:1,c:'Confirma fecha y ciudad antes de comprar: el plan también cuenta.'},
+{n:'Escape room en grupo',g:['juegos','cine'],t:'experiencia',v:['tiempo','original'],d:['activo'],e:[3,5],p:[1,2],poco:1,inm:1,c:'Elige una temática que le guste y deja la fecha abierta.'},
+{n:'Curso online de algo que le motive: fotografía, dibujo o idiomas',g:['arte','tecno','lectura'],t:'experiencia',v:['aprender'],d:['ocupado','casero'],e:[3,6],p:[1,2],poco:1,inm:1,c:'Que pueda hacerlo a su ritmo y sin fecha de caducidad.'},
+{n:'Mochila o bolsa de calidad para el día a día',g:['moda','viajes'],t:'util',v:['practico'],d:['ocupado','activo','viajero'],e:[2,5],p:[1,2],c:'Piensa en para qué la usará: portátil, gimnasio, clase o viaje.'},
+{n:'Taller de cocina para hacerlo juntos',g:['cocina'],t:'experiencia',v:['tiempo','aprender'],d:['activo','casero'],e:[3,6],p:[2,3],poco:1,inm:1,rx:I,c:'Elige una cocina que le apetezca probar y una fecha flexible.'},
+{seg:1,n:'Cesta de productos gastronómicos de la zona',g:['cocina'],t:'objeto',v:['original','descansar'],e:[4,6],p:[1,3],poco:1,c:'Mezcla dulce y salado, y evita lo que no pueda o no quiera comer.'},
+{n:'Utensilio de cocina de calidad que le falte',g:['cocina'],t:'util',v:['practico'],d:['casero'],e:[4,6],p:[1,3],c:'Fíjate en qué utensilio usa más y ya está gastado.'},
+{n:'Libro de recetas de una cocina que quiera explorar',g:['cocina','lectura','viajes'],t:'objeto',v:['aprender'],d:['casero'],e:[3,6],p:[0,1],c:'Mejor con fotos y recetas fáciles de seguir.'},
+{n:'Experiencia gastronómica: cena o menú degustación',g:['cocina','viajes'],t:'experiencia',v:['tiempo','descansar','original'],d:['activo','ocupado'],e:[4,6],p:[2,3],poco:1,inm:1,rx:I,c:'Elige un sitio al que no iría por su cuenta y con fecha flexible.'},
+{n:'Recetario familiar con las recetas de casa, escrito por ti',g:['cocina'],t:'mano',v:['original','tiempo'],e:[4,6],p:[0,0],inm:1,rx:I,c:'Pide las recetas con disimulo a otros familiares y añade alguna foto.'},
+{n:'Kit para elaborar en casa: pan, queso o conservas',g:['cocina','naturaleza'],t:'objeto',v:['aprender'],d:['casero'],e:[4,6],p:[1,2],c:'Comprueba que incluye todo lo necesario para la primera elaboración.'},
+{n:'Cata guiada de vinos, aceites o cafés',g:['cocina','viajes'],t:'experiencia',v:['aprender','tiempo'],d:['activo'],e:[4,6],p:[1,2],poco:1,inm:1,c:'Si no bebe alcohol, una cata de aceites, cafés o tés es igual de buena.'},
+{seg:1,n:'Bombones o dulces artesanos',g:['cocina'],t:'objeto',v:['descansar','original'],e:[3,6],p:[0,1],poco:1,c:'Comprueba alergias o preferencias antes de elegir.'},
+{n:'Material técnico para su deporte: ropa, calcetines o bidón',g:['deporte'],t:'util',v:['practico'],d:['activo'],e:[3,6],p:[0,2],c:'Fíjate en lo que ya usa y está gastado: así aciertas seguro.'},
+{n:'Inscripción a una carrera popular o reto deportivo',g:['deporte'],t:'experiencia',v:['original','aprender'],d:['activo'],e:[3,5],p:[0,1],poco:1,inm:1,c:'Elige una distancia a su nivel: que sea un reto, no un castigo.'},
+{n:'Bono de clases de un deporte nuevo: pádel, escalada o natación',g:['deporte'],t:'experiencia',v:['aprender','tiempo'],d:['activo'],e:[2,6],p:[1,3],poco:1,inm:1,c:'Que sea un bono de varias sesiones: una sola clase no engancha.'},
+{n:'Pulsera o reloj de actividad física',g:['deporte','tecno','bienestar'],t:'util',v:['practico','descansar'],d:['activo','ocupado'],e:[3,6],p:[2,3],c:'Comprueba que sea compatible con su móvil.'},
+{n:'Ruta en kayak, a caballo o excursión guiada',g:['deporte','naturaleza','viajes'],t:'experiencia',v:['tiempo','original'],d:['activo','viajero'],e:[2,6],p:[1,2],poco:1,inm:1,c:'Fíjate en el nivel físico y en qué pasa si llueve ese día.'},
+{n:'Esterilla y accesorios para entrenar en casa',g:['deporte','bienestar'],t:'util',v:['practico','descansar'],d:['casero','ocupado'],e:[3,6],p:[1,2],c:'Mejor pocos accesorios versátiles que muchos sin usar.'},
+{n:'Un libro elegido a conciencia, con dedicatoria',g:['lectura'],t:'objeto',v:['original','descansar'],d:['casero','viajero'],e:[2,6],p:[0,1],c:'Mira qué ha leído últimamente y busca algo en la misma línea.'},
+{n:'Suscripción a audiolibros o a una revista de su tema',g:['lectura','musica'],t:'experiencia',v:['aprender','descansar'],d:['ocupado','viajero'],e:[3,6],p:[1,2],poco:1,inm:1,c:'Elige un plan de varios meses que pueda cancelar sin problemas.'},
+{n:'Lector de libros electrónicos',g:['lectura','tecno','viajes'],t:'util',v:['practico','descansar'],d:['viajero','casero'],e:[3,6],p:[3,3],c:'Que tenga luz propia y una pantalla que no canse la vista.'},
+{n:'Lámpara de lectura o atril cómodo',g:['lectura','casa'],t:'util',v:['descansar','practico'],d:['casero'],e:[4,6],p:[1,2],c:'Que la luz sea cálida y regulable.'},
+{n:'Taller de escritura o club de lectura',g:['lectura','arte'],t:'experiencia',v:['aprender','tiempo'],e:[4,6],p:[1,2],poco:1,inm:1,c:'Busca grupos pequeños y un horario compatible con su rutina.'},
+{n:'Batería externa y cables de calidad',g:['tecno','viajes'],t:'util',v:['practico'],d:['viajero','ocupado','activo'],e:[3,6],p:[0,1],c:'Comprueba el tipo de conector de su móvil.'},
+{n:'Altavoz portátil resistente al agua',g:['tecno','musica'],t:'objeto',v:['tiempo','descansar'],d:['activo','casero'],e:[3,5],p:[1,2],c:'Mejor sonido equilibrado y buena batería que mucha potencia.'},
+{n:'Enchufes o bombillas inteligentes para el hogar',g:['tecno','casa'],t:'util',v:['practico'],d:['ocupado','casero'],e:[4,5],p:[0,1],c:'Comprueba que funcionan con su móvil y su wifi.'},
+{n:'Una tarde de ayuda tecnológica: su móvil, sus fotos y las videollamadas',g:['tecno'],t:'mano',v:['tiempo','practico'],e:[6,6],p:[0,0],inm:1,rx:I,c:'Déjale los pasos apuntados en una hoja para que pueda repetirlos.'},
+{n:'Marco digital con fotos de la familia ya cargadas',g:['tecno','casa'],t:'objeto',v:['original','tiempo'],d:['casero'],e:[5,6],p:[2,3],rx:I,c:'Mejor uno sencillo, que se actualice sin complicaciones.'},
+{n:'Escapada de fin de semana',g:['viajes','bienestar'],t:'experiencia',v:['tiempo','descansar'],d:['ocupado','viajero','activo'],e:[4,6],p:[3,3],poco:1,inm:1,rx:I,c:'Regala la fecha abierta o pactada: no le cuadres la agenda sin preguntar.'},
+{n:'Organizadores de viaje: neceser, bolsas y etiquetas',g:['viajes'],t:'util',v:['practico'],d:['viajero'],e:[4,6],p:[0,1],c:'Mejor materiales ligeros y resistentes al agua.'},
+{n:'Mapa para marcar los lugares que ha visitado',g:['viajes','casa'],t:'objeto',v:['original'],e:[3,6],p:[0,1],c:'Elige un tamaño que pueda colgar donde lo vea cada día.'},
+{n:'Guía del destino que tiene pendiente',g:['viajes','lectura'],t:'objeto',v:['aprender'],d:['viajero'],e:[4,6],p:[0,0],c:'Comprueba que sea la edición más reciente.'},
+{n:'Excursión de un día a un sitio que siempre ha querido ver',g:['viajes','naturaleza'],t:'experiencia',v:['tiempo','original'],d:['activo','casero'],e:[1,6],p:[1,2],poco:1,inm:1,c:'Organízalo tú todo: transporte, horarios y comida.'},
+{n:'Maleta de cabina resistente',g:['viajes'],t:'util',v:['practico'],d:['viajero'],e:[4,6],p:[2,3],c:'Comprueba las medidas de cabina de las compañías que más usa.'},
+{n:'Clases de un instrumento o de canto',g:['musica'],t:'experiencia',v:['aprender'],e:[1,6],p:[2,3],poco:1,inm:1,c:'Mejor un bono de pocas clases para probar que un curso entero.'},
+{n:'Discos o vinilos de su artista favorito',g:['musica'],t:'objeto',v:['original'],d:['casero'],e:[4,6],p:[0,1],c:'Averigua qué tiene ya en casa para no repetir.'},
+{n:'Lista de canciones con historia y una carta que la explique',g:['musica'],t:'mano',v:['original','tiempo'],e:[3,6],p:[0,0],inm:1,rx:I,c:'Elige canciones ligadas a momentos que hayáis vivido juntos.'},
+{seg:1,n:'Planta de interior fácil de cuidar, con una maceta bonita',g:['naturaleza','casa'],t:'objeto',v:['descansar','original'],d:['casero'],e:[4,6],p:[0,1],poco:1,c:'Elige una planta resistente, que aguante poca luz y poco riego.'},
+{n:'Manta o cojines de calidad para el sofá',g:['casa','bienestar'],t:'util',v:['descansar'],d:['casero'],e:[4,6],p:[1,2],c:'Tejidos naturales y colores neutros que combinen con todo.'},
+{seg:1,n:'Velas aromáticas o difusor de aromas',g:['casa','bienestar'],t:'objeto',v:['descansar'],d:['casero'],e:[4,6],p:[0,1],poco:1,c:'Elige aromas suaves: los intensos no gustan a todo el mundo.'},
+{n:'Lámina o cuadro de un artista local',g:['arte','casa'],t:'objeto',v:['original'],e:[4,6],p:[1,3],c:'Fíjate en el estilo de su casa y pregunta si se puede cambiar.'},
+{n:'Álbum de fotos impreso con vuestros recuerdos',g:['casa','arte'],t:'mano',v:['original','tiempo'],e:[3,6],p:[1,1],rx:I,c:'Ordena las fotos por momentos y añade frases cortas.'},
+{n:'Taller de cerámica para crear su propia pieza',g:['arte','casa'],t:'experiencia',v:['aprender','descansar'],e:[3,6],p:[1,2],poco:1,inm:1,c:'Mejor un taller de una sesión con la cocción de la pieza incluida.'},
+{n:'Juego de mesa de estrategia o de cartas para grupos',g:['juegos'],t:'objeto',v:['tiempo'],d:['casero'],e:[3,6],p:[1,1],c:'Mira cuántos jugadores admite y cuánto dura la partida.'},
+{seg:1,n:'Puzle de muchas piezas o rompecabezas en 3D',g:['juegos','arte'],t:'objeto',v:['descansar'],d:['casero'],e:[2,6],p:[0,1],c:'Elige un nivel exigente, pero que pueda terminar.'},
+{n:'Videojuego o accesorio para su consola',g:['juegos','tecno'],t:'objeto',v:['descansar','tiempo'],d:['casero'],e:[2,5],p:[1,2],c:'Confirma qué consola tiene y la edad recomendada del juego.'},
+{n:'Noche de juegos organizada por ti, con picoteo incluido',g:['juegos'],t:'mano',v:['tiempo'],d:['casero','activo'],e:[3,6],p:[0,1],inm:1,rx:['invisible'],c:'Pon ya la fecha y pregúntale a quién quiere invitar.'},
+{n:'Masaje o circuito de spa',g:['bienestar'],t:'experiencia',v:['descansar'],d:['ocupado','activo'],e:[4,6],p:[2,3],poco:1,inm:1,c:'Que sea un bono con fecha abierta y validez larga.'},
+{n:'Bono de clases de yoga, pilates o meditación',g:['bienestar','deporte'],t:'experiencia',v:['descansar','aprender'],d:['ocupado'],e:[4,6],p:[1,2],poco:1,inm:1,c:'Busca un centro cerca de su casa o su trabajo: si no, no irá.'},
+{seg:1,n:'Set de cuidado personal con productos naturales',g:['bienestar'],t:'objeto',v:['descansar'],e:[3,6],p:[0,1],poco:1,c:'Evita perfumes intensos si no conoces bien sus gustos.'},
+{n:'Vale de tiempo libre: tú te encargas de algo durante una tarde',g:['bienestar'],t:'mano',v:['descansar','practico','tiempo'],d:['ocupado'],e:[4,6],p:[0,0],inm:1,rx:I,c:'Concreta qué harás (niños, recados o la comida) y pon fecha.'},
+{n:'Almohada, antifaz o accesorio para dormir mejor',g:['bienestar','viajes'],t:'util',v:['descansar','practico'],d:['ocupado','viajero'],e:[4,6],p:[1,2],c:'Averigua con disimulo si duerme de lado, boca arriba o boca abajo.'},
+{n:'Kit para cultivar hierbas aromáticas en casa',g:['naturaleza','cocina'],t:'objeto',v:['aprender','descansar'],d:['casero'],e:[1,6],p:[0,1],poco:1,c:'Mejor con semillas fáciles: albahaca, perejil o menta.'},
+{n:'Prismáticos y guía de aves o de plantas',g:['naturaleza','viajes'],t:'objeto',v:['aprender'],d:['activo','viajero'],e:[2,6],p:[1,3],c:'Ligeros y fáciles de llevar: si pesan, se quedan en casa.'},
+{n:'Ruta guiada de astronomía o de naturaleza',g:['naturaleza'],t:'experiencia',v:['tiempo','aprender','original'],d:['activo'],e:[2,6],p:[0,2],poco:1,inm:1,c:'Elige fechas con poca luna para ver mejor las estrellas.'},
+{n:'Kit de pintura, acuarela o caligrafía',g:['arte'],t:'objeto',v:['aprender','descansar'],d:['casero'],e:[2,6],p:[0,2],c:'Mejor pocos materiales buenos que muchos de baja calidad.'},
+{n:'Taller de fotografía con salida práctica',g:['arte','tecno','viajes'],t:'experiencia',v:['aprender'],d:['activo','viajero'],e:[3,6],p:[1,2],poco:1,inm:1,c:'Que se pueda hacer con el móvil si no tiene cámara.'},
+{n:'Algo hecho por ti: una bufanda, galletas decoradas o una ilustración',g:['arte','cocina','moda'],t:'mano',v:['original','tiempo'],e:[0,6],p:[0,0],inm:1,c:'Empieza ya: lo hecho a mano siempre lleva más tiempo del previsto.'},
+{n:'Entradas de cine o teatro con cena incluida',g:['cine'],t:'experiencia',v:['tiempo','descansar'],d:['activo','ocupado'],e:[3,6],p:[1,2],poco:1,inm:1,c:'Deja la sesión abierta o pactada para que le encaje.'},
+{n:'Suscripción a una plataforma de series durante unos meses',g:['cine'],t:'experiencia',v:['descansar'],d:['casero','ocupado'],e:[4,6],p:[1,1],poco:1,inm:1,c:'Comprueba que no la tenga ya contratada.'},
+{n:'Noche de cine en casa: película elegida, manta y palomitas',g:['cine'],t:'mano',v:['tiempo','descansar'],d:['casero'],e:[1,6],p:[0,1],inm:1,c:'Elige una película ligada a algo que os una.'},
+{n:'Edición especial de su saga o serie favorita',g:['cine','lectura'],t:'objeto',v:['original'],d:['casero'],e:[2,5],p:[1,2],c:'Averigua qué tiene ya para no repetir.'},
+{seg:1,n:'Bufanda, guantes o gorro de buena calidad',g:['moda'],t:'util',v:['practico'],d:['activo','ocupado'],e:[2,6],p:[0,2],c:'Colores neutros y tejidos que no piquen.'},
+{n:'Cartera, cinturón o bolso de buena calidad',g:['moda'],t:'util',v:['practico'],d:['ocupado','viajero'],e:[4,6],p:[2,3],c:'Fíjate en el estilo y el color de lo que ya usa.'},
+{n:'Joya o complemento grabado con una fecha especial',g:['moda'],t:'objeto',v:['original'],e:[4,6],p:[2,3],rx:I,c:'Pide el grabado con tiempo y guarda el ticket regalo.'},
+{seg:1,n:'Pijama o zapatillas de casa muy cómodas',g:['moda','bienestar','casa'],t:'util',v:['descansar','practico'],d:['casero'],e:[0,6],p:[0,1],c:'Acierta con la talla mirando la de su ropa habitual.'},
+{n:'Accesorio para su mascota: cama, juguete o arnés',g:['mascotas'],t:'util',v:['practico'],e:[3,6],p:[0,2],c:'Confirma el tamaño y el peso del animal.'},
+{n:'Retrato ilustrado de su mascota',g:['mascotas','arte'],t:'objeto',v:['original'],d:['casero'],e:[3,6],p:[1,2],c:'Consigue una buena foto con luz natural y encárgalo con margen.'},
+{n:'Sesión de fotos con su mascota',g:['mascotas','arte'],t:'experiencia',v:['original','tiempo'],e:[4,6],p:[2,2],poco:1,inm:1,c:'Mejor al aire libre y a primera hora, con el animal tranquilo.'},
+{seg:1,n:'Taza térmica o termo para el día a día',g:[],t:'util',v:['practico'],d:['ocupado','activo','viajero'],e:[3,6],p:[0,0],c:'Que sea hermético y apto para lavavajillas.'},
+{seg:1,n:'Agenda o cuaderno de calidad para el año nuevo',g:['lectura','arte'],t:'util',v:['practico','original'],d:['ocupado'],e:[3,6],p:[0,1],c:'Fíjate en si se organiza por días o por semanas.'},
+{n:'Carta escrita a mano contando por qué es importante para ti',g:[],t:'mano',v:['original','tiempo'],e:[3,6],p:[0,0],inm:1,rx:I,c:'Cuenta un recuerdo concreto: lo concreto es lo que emociona.'},
+{n:'Detalle con un guiño personal a algo que compartís',g:[],t:'objeto',v:['original'],e:[3,6],p:[0,0],rx:['invisible'],c:'Busca un guiño a algo del día a día que solo entendáis vosotros.'},
+{seg:1,n:'Tarjeta regalo de experiencias para que elija lo que más le apetezca',g:[],t:'experiencia',v:['descansar','aprender','tiempo'],e:[4,6],p:[1,3],poco:1,inm:1,c:'Que tenga validez larga y opciones cerca de donde vive.'},
+{n:'Un día organizado por ti, sin que tenga que pensar en nada',g:['viajes','bienestar'],t:'experiencia',v:['tiempo','descansar'],d:['ocupado'],e:[4,6],p:[0,2],poco:1,inm:1,rx:I,c:'Avísale solo de la fecha y la ropa que necesita: el resto, sorpresa.'}
+];
+
+/* ===================== PREGUNTAS DEL ASISTENTE ===================== */
+const REL=[['pareja','Pareja'],['padres','Madre o padre'],['hijos','Hijo o hija'],['hermanos','Hermano o hermana'],['abuelos','Abuelo o abuela'],['amigo','Amigo o amiga'],['companero','Compañero de trabajo'],['invisible','Amigo invisible']];
+const EDADES=[['0','0 a 3 años'],['1','4 a 8 años'],['2','9 a 12 años'],['3','13 a 17 años'],['4','18 a 30 años'],['5','31 a 60 años'],['6','Más de 60 años']];
+const GUSTOS=[['cocina','Cocina'],['deporte','Deporte'],['lectura','Lectura'],['tecno','Tecnología'],['viajes','Viajes'],['musica','Música'],['casa','Casa y decoración'],['juegos','Juegos'],['bienestar','Bienestar'],['naturaleza','Naturaleza'],['arte','Arte y manualidades'],['cine','Cine y series'],['moda','Moda y complementos'],['mascotas','Animales'],['nose','No lo sé bien']];
+const DIA=[['casero','Casero','Disfruta en casa, con calma'],['activo','Activo','Siempre con planes y en movimiento'],['ocupado','Muy ocupado','Va con prisas y tiene poco tiempo libre'],['viajero','Viaja a menudo','Por trabajo o por placer'],['nose','No lo sé bien','']];
+const VALOR=[['tiempo','Pasar tiempo contigo','Un recuerdo juntos vale más que un objeto'],['aprender','Aprender o probar algo nuevo','Le motivan los retos y las novedades'],['descansar','Descansar y cuidarse','Necesita parar y desconectar'],['original','Un detalle con significado','Que se note que lo has pensado'],['practico','Algo práctico','Que lo use cada día'],['nose','No lo tengo claro','']];
+const TODO=[['si','Sí, tiene de todo','No le cabe nada más en casa'],['falta','Hay cosas que le harían falta','Algo gastado, roto o pendiente de comprar'],['nose','No lo sé','']];
+const TIPO=[['objeto','Un objeto','Algo para tener y guardar'],['experiencia','Una experiencia','Un plan, una actividad, un recuerdo'],['mano','Algo hecho por ti','A mano o preparado con tu tiempo'],['util','Algo útil para el día a día','Que le resuelva algo'],['cualquiera','Me da igual','Lo que mejor encaje']];
+// Edades posibles según la relación (índices de EDADES). Las que no aparecen admiten todas.
+const EDAD_REL={pareja:[4,6],padres:[4,6],abuelos:[5,6],companero:[4,6]};
+const edadOk=(rel,e)=>{const r=EDAD_REL[rel];return !r||(+e>=r[0]&&+e<=r[1])};
+const PRES=[['0','Menos de 20 €'],['1','20 a 50 €'],['2','50 a 100 €'],['3','Más de 100 €']];
+const RANGO=[[10,20],[20,50],[50,100],[100,150]];
+const TOTALES=[100,200,300,500];
+
+const STEPS=[
+ {k:'rel',q:'¿Para quién es el regalo?',sub:'Elige la relación que más se parezca.',o:REL,tip:'Primero define para quién y para qué. El resto viene solo.'},
+ {k:'edad',q:'¿Qué edad tiene, más o menos?',sub:'Con una aproximación basta.',o:EDADES,tip:'La edad filtra mucho: evita regalos que se le queden pequeños o grandes.'},
+ {k:'gustos',q:'¿Qué le gusta?',sub:'Elige hasta 3, las que mejor le definan.',o:GUSTOS,multi:3,tip:'Elige como mucho tres: si todo es prioritario, nada lo es.'},
+ {k:'dia',q:'¿Cómo es su día a día?',sub:'Piensa en una semana normal.',o:DIA,tip:'Piensa en cómo lo va a usar, no solo en lo que te gusta a ti.'},
+ {k:'valor',q:'¿Qué valoraría más?',sub:'Lo que de verdad le haría ilusión.',o:VALOR,tip:'El mejor regalo resuelve una necesidad o crea un recuerdo.'},
+ {k:'todo',q:'¿Ya tiene de todo?',sub:'Sé sincero: cambia mucho el tipo de regalo.',o:TODO,tip:'Una experiencia no ocupa sitio y se recuerda más.'},
+ {k:'tipo',q:'¿Qué tipo de regalo quieres hacerle?',sub:'Si dudas, elige "Me da igual".',o:TIPO,tip:'Algo útil que se usa cada día vale más que algo caro olvidado en un cajón.'},
+ {k:'pres',q:'¿Cuánto quieres gastar en este regalo?',sub:'Un tramo aproximado, para esta persona.',o:PRES,tip:'Fija el presupuesto antes de mirar: así comparas ideas, no precios.'},
+ {k:'cuando',q:'¿Para cuándo lo necesitas?',sub:'Y cómo piensas comprarlo.',tip:'Si lo pides online, no apures el plazo.'}
+];
+
+const GR={cocina:'le gusta la cocina',deporte:'le gusta el deporte',lectura:'le gusta leer',tecno:'le interesa la tecnología',viajes:'le gusta viajar',musica:'le gusta la música',casa:'disfruta cuidando su casa',juegos:'le gustan los juegos',bienestar:'le gusta cuidarse',naturaleza:'le gusta la naturaleza',arte:'le gustan el arte y las manualidades',cine:'le gustan el cine y las series',moda:'cuida su forma de vestir',mascotas:'le encantan los animales'};
+const VR={tiempo:'valora pasar tiempo contigo',aprender:'le gusta aprender cosas nuevas',descansar:'necesita descansar y cuidarse',original:'valora los detalles con significado',practico:'prefiere algo práctico para usar a diario'};
+const DR={casero:'va con su vida tranquila en casa',activo:'va con su ritmo activo',ocupado:'le facilita la vida con poco tiempo',viajero:'le acompaña en sus viajes'};
+const TR={objeto:'es un objeto para tener y guardar',experiencia:'es la experiencia que buscabas',mano:'lleva tu tiempo y tu mano',util:'le resuelve algo en su día a día'};
+const TL={objeto:'Objeto',experiencia:'Experiencia',mano:'Hecho por ti',util:'Útil'};
+
+/* ===================== FECHAS ===================== */
+const DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const hoy=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=d=>DS[d.getDay()]+' '+d.getDate()+' de '+MS[d.getMonth()];
+const fest=d=>{const m=d.getMonth(),x=d.getDate();return (m===11&&x===25)||(m===0&&(x===1||x===6))};
+const reparto=d=>d.getDay()!==0&&!fest(d);
+function evento(k){const t=hoy(),y=t.getFullYear();let d=k==='nb'?new Date(y,11,24):new Date(y,0,6);if(d<t)d=k==='nb'?new Date(y+1,11,24):new Date(y+1,0,6);return d}
+/* Online: llega como tarde el día anterior (1 día de colchón) y se cuentan 5 días de reparto hacia atrás, sin domingos ni festivos */
+function limiteOnline(ev){let d=add(ev,-1),n=0;for(;;){if(reparto(d)){n++;if(n===5)break}d=add(d,-1)}return add(d,-1)}
+/* Tienda: evitar el último fin de semana antes del evento */
+function sabadoTienda(ev){let d=add(ev,-2);while(d.getDay()!==6)d=add(d,-1);return d}
+function plazo(k,canal){
+ const t=hoy(),ev=evento(k),nom=k==='nb'?'Nochebuena':'Reyes';
+ if(canal==='online'){
+  const lim=limiteOnline(ev),rec=add(lim,-3);
+  if(t<=rec)return{lv:'ok',fecha:lim,ev,txt:'Pídelo como tarde el '+fmt(lim)+' (mejor antes del '+fmt(rec)+').',corto:'Pedir antes del '+fmt(lim)};
+  if(t<=lim)return{lv:'warn',fecha:lim,ev,txt:'Aún llegas, pero no lo dejes: pídelo como tarde el '+fmt(lim)+'.',corto:'Pedir como tarde el '+fmt(lim)};
+  return{lv:'bad',fecha:t,ev,txt:'Ya vas justo para online: mejor compra en tienda o regala una experiencia, que se puede entregar en el momento.',corto:'Online ya no llega: comprar en tienda'};
+ }
+ const sab=sabadoTienda(ev);
+ if(t<sab)return{lv:'ok',fecha:sab,ev,txt:'Ve antes del '+fmt(sab)+': el último fin de semana las tiendas se llenan.',corto:'Ir a la tienda antes del '+fmt(sab)};
+ if(t<ev)return{lv:'warn',fecha:t,ev,txt:'Quedan pocos días para '+nom+': ve cuanto antes, entre semana y a primera hora.',corto:'Ir a la tienda cuanto antes'};
+ return{lv:'bad',fecha:t,ev,txt:'Es hoy: elige algo que puedas regalar en el momento, como una experiencia o algo hecho por ti.',corto:'Es hoy'};
+}
+
+/* ===================== DATOS (solo en este dispositivo) ===================== */
+const KEY='qlr-navidad-v1';
+let D={total:null,people:[]},canSave=true;
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.people))D={total:p.total||null,people:p.people}}localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){canSave=false}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){canSave=false}}
+
+/* ===================== ESTADO ===================== */
+const app=document.getElementById('app');
+let V='inicio',step=0,A=nuevo(),RES=[],SEL=[];
+function nuevo(){return{rel:null,edad:null,gustos:[],dia:null,valor:null,todo:null,tipo:null,pres:null,cuando:null,canal:null}}
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lab=(arr,k)=>{const f=arr.find(x=>x[0]===k);return f?f[1]:''};
+const joinEs=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const eur=n=>Math.round(n).toLocaleString('es-ES')+' €';
+const STAR='<svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3.6 8.2 8.9.8-6.7 5.9 2 8.7L16 21.1 8.2 25.6l2-8.7L3.5 11l8.9-.8z" fill="#8E1B2C"/></svg>';
+
+/* ===================== PRESUPUESTO TOTAL ===================== */
+function previsto(extra){let mn=0,mx=0;D.people.forEach(p=>{const r=RANGO[+p.pres]||RANGO[0];mn+=r[0];mx+=r[1]});if(extra!=null){mn+=RANGO[extra][0];mx+=RANGO[extra][1]}return{mn,mx}}
+function semaforo(mn,mx,cap){if(mn>cap)return'bad';if(mx>cap*0.9)return'warn';return'ok'}
+
+/* ===================== MOTOR DE RECOMENDACIÓN ===================== */
+function puntuar(it,a,tarde){
+ let s=0;const r=[];
+ const gm=it.g.filter(x=>a.gustos.includes(x));
+ if(gm.length){s+=4+(gm.length>1?2:0);const g2=gm.slice(0,2).map(x=>GR[x]);r.push(g2.length===2&&g2[0].startsWith('le gusta ')&&g2[1].startsWith('le gusta ')?g2[0]+' y '+g2[1].slice(9):g2.length===2&&g2.some(x=>x.includes(' y '))?g2[0]+', y '+g2[1]:joinEs(g2))}
+ else if(a.gustos.includes('nose')){if(it.seg||!it.g.length){s+=4;r.push('es un acierto seguro aunque no conozcas bien sus gustos')}else s-=2}
+ else if(!it.g.length)s+=1
+ if(a.valor&&a.valor!=='nose'&&it.v.includes(a.valor)){s+=3;r.push(a.valor==='tiempo'&&I.includes(a.rel)?'valora los buenos planes compartidos':VR[a.valor])}
+ if(a.todo==='si'){if(it.poco){s+=3;r.push('no ocupa sitio en una casa donde ya hay de todo')}else if(it.t==='objeto'||it.t==='util')s-=2}
+ else if(a.todo==='falta'&&it.t==='util'){s+=2;r.push('cubre algo que le puede hacer falta')}
+ if(a.dia&&a.dia!=='nose'&&it.d&&it.d.includes(a.dia)){s+=2;r.push(DR[a.dia])}
+ if(a.tipo&&a.tipo!=='cualquiera'){if(it.t===a.tipo){s+=3;r.push(TR[a.tipo])}else if(a.tipo==='objeto'&&it.t==='util')s+=1;else s-=1}
+ if(tarde){if(it.inm){s+=3;r.push('se puede regalar en el momento aunque vayas justo de plazo')}else s-=2}
+ return{s,r};
+}
+function recomendar(a){
+ const edad=+a.edad,pr=+a.pres,pl=plazo(a.cuando,a.canal);
+ const tarde=pl.lv==='bad'||(a.canal==='tienda'&&pl.lv!=='ok');
+ const base=CAT.map((it,i)=>({it,i})).filter(o=>!(o.it.rx&&o.it.rx.includes(a.rel)));
+ const enEdad=(o,h)=>edad>=o.it.e[0]-h&&edad<=o.it.e[1]+h;
+ const enPres=o=>(pr>=o.it.p[0]&&pr<=o.it.p[1])||(o.it.t==='mano'&&a.tipo==='mano'&&pr>o.it.p[1]);
+ const cerca=o=>pr>=o.it.p[0]-1&&pr<=o.it.p[1]+1;
+ let pool=base.filter(o=>enEdad(o,0)&&enPres(o)).map(o=>({...o,adj:false}));
+ if(pool.length<6)pool=pool.concat(base.filter(o=>enEdad(o,0)&&!enPres(o)&&cerca(o)).map(o=>({...o,adj:true})));
+ if(pool.length<4)pool=pool.concat(base.filter(o=>!enEdad(o,0)&&enEdad(o,1)&&cerca(o)).map(o=>({...o,adj:true})));
+ pool.forEach(o=>{const p=puntuar(o.it,a,tarde);o.s=p.s-(o.adj?2:0);o.r=p.r});
+ pool.sort((x,y)=>y.s-x.s||x.i-y.i);
+ const out=[],nt={},ng={};
+ for(const o of pool){
+  if(out.length>=5)break;
+  const pref=a.tipo&&a.tipo!=='cualquiera',capT=pref?(a.tipo===o.it.t?4:1):2,g0=o.it.g[0]||'_';
+  if((nt[o.it.t]||0)>=capT)continue;
+  if(g0!=='_'&&(ng[g0]||0)>=2)continue;
+  out.push(o);nt[o.it.t]=(nt[o.it.t]||0)+1;ng[g0]=(ng[g0]||0)+1;
+ }
+ if(out.length<3)for(const o of pool){if(out.length>=3)break;if(!out.includes(o))out.push(o)}
+ return out.map(o=>{
+  const rr=o.r.slice(0,3),jw=rr.length>1&&rr.slice(0,-1).some(x=>x.includes(' y '))?rr.slice(0,-1).join(', ')+', y '+rr[rr.length-1]:joinEs(rr);
+  let why=o.r.length?'Encaja porque '+jw+'.':'Es una opción segura para su edad y tu presupuesto.';
+  if(o.it.t==='mano'&&pr>o.it.p[1])why+=' Con tu presupuesto puedes acompañarlo de un buen detalle.';
+  else if(o.adj)why+=' Ojo: suele moverse en un tramo de precio cercano al tuyo.';
+  return{n:o.it.n,t:o.it.t,why,c:o.it.c};
+ });
+}
+
+/* ===================== VISTAS ===================== */
+function render(){
+ const fa=document.activeElement,fk=fa&&fa.dataset&&fa.dataset.act?[fa.dataset.act,fa.dataset.k,fa.dataset.v,fa.dataset.i]:null;
+ document.getElementById('count').textContent=D.people.reduce((s,p)=>s+p.ideas.length,0);
+ if(V==='inicio')app.innerHTML=vInicio();
+ else if(V==='paso')app.innerHTML=vPaso();
+ else if(V==='res')app.innerHTML=vRes();
+ else app.innerHTML=vLista();
+ if(fk){const m=[...app.querySelectorAll('[data-act]')].find(b=>b.dataset.act===fk[0]&&b.dataset.k===fk[1]&&b.dataset.v===fk[2]&&b.dataset.i===fk[3]);if(m)m.focus({preventScroll:true})}
+ const sr=document.getElementById('sr');if(sr&&V==='paso'&&STEPS[step].k==='cuando'&&A.cuando&&A.canal){const t=plazo(A.cuando,A.canal).txt;if(sr.textContent!==t)sr.textContent=t}
+}
+function ir(v){V=v;render();window.scrollTo(0,0);const t=app.querySelector('h1,h2');if(t){t.setAttribute('tabindex','-1');t.style.outline='none';t.focus({preventScroll:true})}}
+
+function vInicio(){
+ const n=D.people.length;
+ return `<section class="hero"><div class="wrap"><div>
+ <h1>¿Qué le regalo?</h1>
+ <p class="lead">Responde 9 preguntas rápidas y llévate de 3 a 5 ideas pensadas para esa persona, con su porqué y la fecha límite para comprar a tiempo.</p>
+ <div class="btnrow"><button type="button" class="btn gold" data-act="start">Empezar</button>${n?`<button type="button" class="btn ghostw" data-act="list">Ver mi lista (${n} ${n===1?'persona':'personas'})</button>`:''}</div>
+ <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5z" fill="#C79B3B"/></svg>Tus datos no salen de tu dispositivo. Gratis y sin registro.</p>
+ </div>
+ <svg class="gift" viewBox="0 0 300 260" role="img" aria-label="Caja de regalo con lazo dorado">
+  <circle cx="60" cy="40" r="3" fill="#F3E6C6" opacity=".7"/><circle cx="250" cy="30" r="2.5" fill="#F3E6C6" opacity=".6"/><circle cx="270" cy="120" r="2" fill="#F3E6C6" opacity=".5"/><circle cx="30" cy="150" r="2.5" fill="#F3E6C6" opacity=".5"/>
+  <path d="M240 50l4 9 10 1-7.5 6.6 2.2 9.8-8.7-5.1-8.7 5.1 2.2-9.8L226 60l10-1z" fill="#C79B3B"/>
+  <rect x="62" y="120" width="176" height="122" rx="8" fill="#8E1B2C"/>
+  <rect x="50" y="94" width="200" height="38" rx="8" fill="#A52637"/>
+  <rect x="136" y="94" width="28" height="148" fill="#C79B3B"/>
+  <rect x="62" y="132" width="176" height="10" fill="#7A1626" opacity=".6"/>
+  <path d="M150 94c-28-40-74-36-62-10 8 16 40 12 62 10z" fill="none" stroke="#C79B3B" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M150 94c28-40 74-36 62-10-8 16-40 12-62 10z" fill="none" stroke="#C79B3B" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="150" cy="94" r="11" fill="#DDB45A"/>
+ </svg></div></section>
+ <section class="how"><div class="wrap"><ul>
+  <li><b>Define la necesidad</b><span>Para quién es, qué le gusta y qué valora de verdad.</span></li>
+  <li><b>Recibe ideas con su porqué</b><span>Tipos de regalo, sin marcas ni tiendas, y cómo acertar con cada uno.</span></li>
+  <li><b>Compra a tiempo</b><span>Fecha límite, lista de regalos y control del presupuesto total.</span></li>
+ </ul>${canSave?'':'<p class="note">Tu navegador no permite guardar datos: la lista se perderá al cerrar la página.</p>'}</div></section>`;
+}
+
+function opcion(k,o,on,extra){
+ return `<button type="button" class="opt${on?' on':''}" data-act="opt" data-k="${k}" data-v="${o[0]}" aria-pressed="${on}"><span class="tx"><b>${E(o[1])}</b>${o[2]?`<small>${E(o[2])}</small>`:''}${extra||''}</span><span class="ck"></span></button>`;
+}
+function vPaso(){
+ const S=STEPS[step],tot=STEPS.length;
+ let h=`<section class="step"><div class="wrap"><div class="prog"><span style="width:${Math.round((step+1)/tot*100)}%"></span></div><p class="count">Paso ${step+1} de ${tot}</p><h2>${S.q}</h2><p class="sub">${S.sub}</p>`;
+ if(S.k==='cuando'){
+  const nb=evento('nb'),re=evento('re');
+  h+=`<div class="opts">${opcion('cuando',['nb','Nochebuena',fmt(nb)],A.cuando==='nb')}${opcion('cuando',['re','Reyes',fmt(re)],A.cuando==='re')}</div>
+  <h3>¿Cómo lo vas a comprar?</h3><div class="opts">${opcion('canal',['online','Online','Te lo envían a casa'],A.canal==='online')}${opcion('canal',['tienda','En tienda','Lo compras y te lo llevas'],A.canal==='tienda')}</div>`;
+  if(A.cuando&&A.canal){const p=plazo(A.cuando,A.canal);h+=`<div class="dl ${p.lv}"><span class="dot"></span><div><b>${E(p.txt)}</b>${A.canal==='online'?'<small>Calculado con 5 días de entrega (sin domingos ni festivos) y 1 día de margen.</small>':''}</div></div>`}
+  h+=`<div class="nav"><button type="button" class="btn ghost" data-act="back">Atrás</button><button type="button" class="btn fir" data-act="results" ${A.cuando&&A.canal?'':'disabled'}>Ver mis ideas</button></div>`;
+ }else{
+  let opts=S.o;
+  if(S.k==='edad')opts=opts.filter(o=>edadOk(A.rel,o[0]));
+  if(S.k==='valor'&&I.includes(A.rel))opts=opts.map(o=>o[0]==='tiempo'?['tiempo','Un buen plan compartido','Con compañeros, amigos o contigo']:o);
+  const isOn=v=>S.multi?A.gustos.includes(v):A[S.k]===v;
+  let extra=()=>'';
+  if(S.k==='pres'&&D.total){const pv=previsto();extra=v=>{const r=RANGO[+v],lv=semaforo(pv.mn+r[0],pv.mx+r[1],D.total);return lv==='bad'?'<span class="tag bad">Te pasarías del total</span>':lv==='warn'?'<span class="tag warn">Rozando el total</span>':''};
+   h+=`<p class="note" style="margin-top:-8px;margin-bottom:14px">Presupuesto total: ${eur(D.total)}. Ya llevas previsto entre ${eur(pv.mn)} y ${eur(pv.mx)}.</p>`}
+  h+=`<div class="opts${S.multi?' chips':''}">${opts.map(o=>opcion(S.k,o,isOn(o[0]),extra(o[0]))).join('')}</div>`;
+  const ready=S.multi?A.gustos.length>0:A[S.k]!=null;
+  h+=`<div class="nav">${step>0?'<button type="button" class="btn ghost" data-act="back">Atrás</button>':'<button type="button" class="btn ghost" data-act="home">Inicio</button>'}${S.multi||ready?`<button type="button" class="btn fir" data-act="next" ${ready?'':'disabled'}>Siguiente</button>`:''}</div>`;
+ }
+ h+=`<p class="tip">${STAR}<span><b>Consejo de comprador:</b> ${S.tip}</span></p></div></section>`;
+ return h;
+}
+
+function vRes(){
+ const p=plazo(A.cuando,A.canal);
+ const chips=[lab(REL,A.rel),lab(EDADES,A.edad),A.gustos.includes('nose')?'Gustos por descubrir':A.gustos.map(g=>lab(GUSTOS,g)).join(', '),lab(PRES,A.pres),(A.cuando==='nb'?'Nochebuena':'Reyes')+', '+(A.canal==='online'?'online':'en tienda')];
+ let h=`<section class="step"><div class="wrap"><div class="prog"><span style="width:100%"></span></div><p class="count">Tus ideas</p><h2>Ideas que encajan</h2>
+ <div class="sumchips">${chips.map(c=>`<span>${E(c)}</span>`).join('')}</div>
+ <div class="dl ${p.lv}"><span class="dot"></span><div><b>${E(p.txt)}</b></div></div>
+ <p class="sub" style="margin-top:16px">Marca las 2 o 3 que más te convenzan y guárdalas en tu lista.</p>`;
+ if(A.tipo&&A.tipo!=='cualquiera'&&!RES.some(r=>r.t===A.tipo)){const tl=lab(TIPO,A.tipo);h+=`<p class="note" style="margin:0 0 4px">Para esta edad y este presupuesto no tengo ideas del tipo «${E(TL[A.tipo])}». Te enseño las que mejor encajan con el resto de respuestas.</p>`}
+ h+=RES.map((r,i)=>`<button type="button" class="idea${SEL.includes(i)?' on':''}" data-act="sel" data-i="${i}" aria-pressed="${SEL.includes(i)}"><span class="ck"></span>${i===0?'<span class="best">La que mejor encaja</span>':''}<span class="typ">${TL[r.t]}</span><h3>${E(r.n)}</h3><p>${E(r.why)}</p><p class="how2"><b>Cómo acertar:</b> ${E(r.c)}</p></button>`).join('');
+ const ph=lab(REL,A.rel);
+ h+=`<div class="savebox"><label for="nombre">¿Cómo quieres llamarle en tu lista?</label><input id="nombre" type="text" maxlength="30" autocomplete="off" placeholder="Por ejemplo: ${E(ph)}">
+ <p class="note">${SEL.length?`Has marcado ${SEL.length} ${SEL.length===1?'idea':'ideas'}.`:'Marca al menos una idea.'}</p>
+ <div class="btnrow" style="margin-top:12px"><button type="button" class="btn fir" data-act="save" ${SEL.length?'':'disabled'}>Guardar en mi lista</button></div></div>
+ <div class="nav"><button type="button" class="btn ghost" data-act="edit">Cambiar respuestas</button><button type="button" class="btn ghost" data-act="restart">Empezar de nuevo</button></div>
+ <p class="tip">${STAR}<span><b>Consejo de comprador:</b> antes de pagar, pide ticket regalo y mira el plazo de cambio.</span></p></div></section>`;
+ return h;
+}
+
+function vLista(){
+ const ppl=D.people,ideas=ppl.flatMap(p=>p.ideas);
+ const c=[0,0,0];ideas.forEach(x=>c[x.s]++);
+ let h=`<section class="list"><div class="wrap"><h2>Mi lista de regalos</h2>`;
+ if(!ppl.length){
+  h+=`<div class="panel empty"><p>Todavía no has guardado ninguna idea.</p><button type="button" class="btn fir" data-act="start">Buscar un regalo</button></div>`;
+ }else{
+  h+=`<div class="panel"><h3>Resumen</h3><div class="kpis"><div><b>${ppl.length}</b><span>${ppl.length===1?'persona':'personas'}</span></div><div><b>${c[0]}</b><span>pendientes</span></div><div><b>${c[1]}</b><span>comprados</span></div><div><b>${c[2]}</b><span>envueltos</span></div></div>`;
+  const urg=ppl.filter(p=>p.ideas.some(x=>x.s===0)).map(p=>({p,pl:plazo(p.cuando,p.canal)})).sort((a,b)=>a.pl.fecha-b.pl.fecha)[0];
+  if(urg)h+=`<div class="dl ${urg.pl.lv}"><span class="dot"></span><div><b>Lo más urgente: ${E(urg.p.name)}</b>${E(urg.pl.corto)}.</div></div>`;
+  else h+=`<div class="dl ok"><span class="dot"></span><div><b>Todo comprado.</b>Solo queda disfrutar de la Navidad.</div></div>`;
+  h+=`</div>`;
+ }
+ const pv=previsto();
+ h+=`<div class="panel"><h3>Presupuesto total</h3><p class="note" style="margin-top:0">¿Cuánto quieres gastar como máximo en todos los regalos?</p>
+ <div class="opts chips" style="margin-top:10px">${TOTALES.map(t=>`<button type="button" class="opt${D.total===t?' on':''}" data-act="total" data-v="${t}" aria-pressed="${D.total===t}"><span class="tx"><b>Hasta ${t} €</b></span><span class="ck"></span></button>`).join('')}</div>
+ <form class="custom" data-form="total"><input id="totalx" type="number" inputmode="numeric" min="1" max="99999" placeholder="Otra cifra en €" aria-label="Otra cifra en euros" value="${D.total&&!TOTALES.includes(D.total)?D.total:''}"><button type="submit" class="btn ghost">Fijar</button></form>`;
+ if(D.total){
+  const lv=semaforo(pv.mn,pv.mx,D.total),scale=Math.max(D.total,pv.mx)||1;
+  const msg={ok:['Vas bien',`Te quedan entre ${eur(Math.max(0,D.total-pv.mx))} y ${eur(Math.max(0,D.total-pv.mn))}.`],warn:['Rozando el límite','Elige con cuidado el tramo del próximo regalo.'],bad:['Te has pasado','Revisa algún tramo o amplía el presupuesto total.']}[lv];
+  h+=`<div class="sem ${lv}"><span class="dot" aria-hidden="true"></span><div><b>${msg[0]}</b><span>Previsto: entre ${eur(pv.mn)} y ${eur(pv.mx)} de ${eur(D.total)}. ${msg[1]}</span></div></div>
+  <div class="${lv}"><div class="bar" aria-hidden="true"><i class="max" style="width:${Math.min(100,pv.mx/scale*100)}%"></i><i class="min" style="width:${Math.min(100,pv.mn/scale*100)}%"></i></div></div>
+  <p class="note">Estimación: un regalo por persona según su tramo. "Más de 100 €" cuenta entre 100 y 150 €.</p><button type="button" class="mini" data-act="nototal">Quitar presupuesto total</button>`;
+ }else if(ppl.length)h+=`<p class="note">Previsto hasta ahora: entre ${eur(pv.mn)} y ${eur(pv.mx)}.</p>`;
+ h+=`</div>`;
+ ppl.map((p,pi)=>({p,pi,pl:plazo(p.cuando,p.canal)})).sort((a,b)=>a.pl.fecha-b.pl.fecha).forEach(({p,pi,pl})=>{
+  h+=`<article class="person"><header><div><h3>${E(p.name)}</h3><p class="meta">${E(lab(REL,p.rel))} · ${E(lab(EDADES,p.edad))} · ${E(lab(PRES,p.pres))} · ${p.cuando==='nb'?'Nochebuena':'Reyes'}, ${p.canal==='online'?'online':'en tienda'}</p></div><button type="button" class="mini" data-act="delp" data-p="${pi}">Quitar</button></header>
+  <div class="dl ${pl.lv}"><span class="dot"></span><div>${E(pl.corto)}</div></div>
+  ${p.ideas.map((x,ii)=>`<div class="it"><p>${E(x.n)}</p><button type="button" class="st s${x.s}" data-act="st" data-p="${pi}" data-i="${ii}" aria-label="Estado: ${['Pendiente','Comprado','Envuelto'][x.s]}. Pulsa para cambiar">${['Pendiente','Comprado','Envuelto'][x.s]}</button><button type="button" class="x" data-act="deli" data-p="${pi}" data-i="${ii}" aria-label="Quitar idea">×</button></div>`).join('')}</article>`;
+ });
+ h+=`<div class="btnrow" style="margin-top:18px"><button type="button" class="btn fir" data-act="start">Buscar regalo para otra persona</button>${ppl.length?'<button type="button" class="btn ghost" data-act="copy">Copiar lista como texto</button>':''}${ppl.length&&navigator.share?'<button type="button" class="btn ghost" data-act="share">Compartir</button>':''}</div>
+ <div class="btnrow" style="margin-top:10px"><button type="button" class="btn ghost" data-act="restart">Reiniciar asistente</button><button type="button" class="btn wine" data-act="clear">Borrar todos los datos</button></div>
+ <p class="tip">${STAR}<span><b>Consejo de comprador:</b> compra primero lo que tiene la fecha límite más cercana.</span></p></div></section>`;
+ return h;
+}
+
+/* ===================== TEXTO PARA COPIAR ===================== */
+function texto(){
+ let t='MI LISTA DE REGALOS DE NAVIDAD\n';
+ const pv=previsto();
+ if(D.total)t+='Presupuesto total: '+eur(D.total)+'. Previsto: entre '+eur(pv.mn)+' y '+eur(pv.mx)+' ('+{ok:'vas bien',warn:'rozando el límite',bad:'te has pasado'}[semaforo(pv.mn,pv.mx,D.total)]+').\n';
+ D.people.forEach(p=>{const pl=plazo(p.cuando,p.canal);
+  t+='\n'+p.name+' ('+lab(REL,p.rel)+', '+lab(EDADES,p.edad)+'). '+lab(PRES,p.pres)+'.\n';
+  t+=(p.cuando==='nb'?'Nochebuena':'Reyes')+', '+(p.canal==='online'?'online':'en tienda')+': '+pl.corto+'.\n';
+  p.ideas.forEach(x=>{t+='- ['+['Pendiente','Comprado','Envuelto'][x.s]+'] '+x.n+'\n'})});
+ t+='\nHecho con "¿Qué le regalo? Guía para acertar en Navidad"'+(/^https?:/.test(location.href)&&!/claude|localhost|file/.test(location.host)?': '+location.href.split('#')[0]:'')+'\n';
+ return t;
+}
+async function copiar(t){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
+ try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();if(ok)return true}catch(e){}
+ return false;
+}
+function manual(t){
+ abrir(`<p>Mantén pulsado el texto, elige "Seleccionar todo" y luego "Copiar".</p><textarea readonly id="mtext">${E(t)}</textarea><div class="btnrow"><button type="button" class="btn fir" data-act="mclose">Cerrar</button></div>`);
+}
+
+/* ===================== AVISOS Y DIÁLOGOS ===================== */
+const toastEl=document.getElementById('toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2400)}
+const modal=document.getElementById('modal'),mbox=document.getElementById('mbox');let onOk=null;
+function abrir(html){mbox.innerHTML=html;modal.classList.add('show')}
+function cerrar(){modal.classList.remove('show');onOk=null}
+function confirmar(msg,ok,fn){onOk=fn;abrir(`<p>${msg}</p><div class="btnrow"><button type="button" class="btn ghost" data-act="mclose">Cancelar</button><button type="button" class="btn wine" data-act="mok">${ok}</button></div>`)}
+modal.addEventListener('click',e=>{if(e.target===modal)cerrar()});
+
+/* ===================== ACCIONES ===================== */
+document.addEventListener('submit',e=>{
+ if(e.target.matches('[data-form="total"]')){e.preventDefault();const v=Math.round(+document.getElementById('totalx').value);if(v>0){D.total=v;guardar();render();toast('Presupuesto total fijado')}else toast('Escribe una cifra mayor que 0')}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+ const act=b.dataset.act;
+ if(act==='home')return ir('inicio');
+ if(act==='list')return ir('lista');
+ if(act==='start'){A=nuevo();SEL=[];step=0;return ir('paso')}
+ if(act==='restart'){A=nuevo();SEL=[];RES=[];step=0;toast('Asistente reiniciado');return ir('paso')}
+ if(act==='edit'){step=0;return ir('paso')}
+ if(act==='back'){if(step>0)step--;return ir('paso')}
+ if(act==='next'){if(step<STEPS.length-1)step++;return ir('paso')}
+ if(act==='opt'){
+  const k=b.dataset.k,v=b.dataset.v,S=STEPS[step];
+  if(k==='gustos'){
+   if(v==='nose')A.gustos=A.gustos.includes('nose')?[]:['nose'];
+   else{A.gustos=A.gustos.filter(x=>x!=='nose');if(A.gustos.includes(v))A.gustos=A.gustos.filter(x=>x!==v);else if(A.gustos.length>=S.multi){toast('Máximo 3: quita una para elegir otra');return}else A.gustos.push(v)}
+   return render();
+  }
+  A[k]=v;
+  if(k==='rel'&&A.edad!=null&&!edadOk(v,A.edad))A.edad=null; // la edad elegida antes ya no encaja
+  render();
+  if(S.k!=='cuando')setTimeout(()=>{if(V==='paso'&&STEPS[step].k===k){step++;ir('paso')}},220);
+  return;
+ }
+ if(act==='results'){RES=recomendar(A);SEL=[0];return ir('res')}
+ if(act==='sel'){
+  const i=+b.dataset.i,nm=document.getElementById('nombre'),keep=nm?nm.value:'';
+  if(SEL.includes(i))SEL=SEL.filter(x=>x!==i);else{if(SEL.length>=3){toast('Elige como mucho 3 ideas');return}SEL.push(i)}
+  render();const n2=document.getElementById('nombre');if(n2)n2.value=keep;return;
+ }
+ if(act==='save'){
+  const nm=(document.getElementById('nombre').value||'').trim().slice(0,30);
+  const same=D.people.filter(p=>p.rel===A.rel).length;
+  const name=nm||lab(REL,A.rel)+(same?' '+(same+1):'');
+  D.people.push({id:Date.now().toString(36),name,rel:A.rel,edad:A.edad,pres:A.pres,cuando:A.cuando,canal:A.canal,ideas:SEL.sort((a,b)=>a-b).map(i=>({n:RES[i].n,s:0}))});
+  guardar();A=nuevo();SEL=[];RES=[];step=0;toast('Guardado en tu lista');return ir('lista');
+ }
+ if(act==='st'){const x=D.people[+b.dataset.p].ideas[+b.dataset.i];x.s=(x.s+1)%3;guardar();return render()}
+ if(act==='deli'){const p=D.people[+b.dataset.p];p.ideas.splice(+b.dataset.i,1);if(!p.ideas.length)D.people.splice(+b.dataset.p,1);guardar();return render()}
+ if(act==='delp'){const pi=+b.dataset.p;return confirmar('¿Quitar a '+E(D.people[pi].name)+' y sus ideas de la lista?','Quitar',()=>{D.people.splice(pi,1);guardar();render()})}
+ if(act==='total'){D.total=+b.dataset.v;guardar();return render()}
+ if(act==='nototal'){D.total=null;guardar();return render()}
+ if(act==='clear')return confirmar('Se borrarán tu lista y tu presupuesto de este dispositivo. No se puede deshacer.','Borrar todo',()=>{D={total:null,people:[]};try{localStorage.removeItem(KEY)}catch(e){}A=nuevo();SEL=[];RES=[];toast('Datos borrados');ir('inicio')});
+ if(act==='copy'){const t=texto();copiar(t).then(ok=>ok?toast('Lista copiada. Ya puedes pegarla donde quieras.'):manual(t));return}
+ if(act==='share'){const t=texto();navigator.share({title:'Mi lista de regalos de Navidad',text:t}).catch(err=>{if(!err||err.name!=='AbortError')copiar(t).then(ok=>ok?toast('Lista copiada'):manual(t))});return}
+ if(act==='mclose')return cerrar();
+ if(act==='mok'){const f=onOk;cerrar();if(f)f();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))cerrar()});
+
+window.__qlr={CAT,recomendar,plazo,limiteOnline,evento,STEPS};
+render();
+}
+</script>
+</body>
+</html>
